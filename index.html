@@ -22,6 +22,22 @@
         .card-hover:hover { transform: translateY(-5px); box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
         .transition-all { transition-duration: 300ms; }
     </style>
+    <!-- Chosen Palette: Corporate Trust (Slate, Blue, Emerald) - Minimalistic and professional to reflect financial stability. -->
+    <!-- Application Structure Plan: 
+         1. Header: Quick context.
+         2. "The Illusion vs Reality": Interactive toggle comparing IT perspective (Technical) vs Finance perspective (Business Pain). This drives the narrative of "Champion Change".
+         3. "The Discovery": Data visualization of the rising cost problem.
+         4. "The Solution": Interactive cards explaining TIGO's pillars (Migration, Reservations, etc.).
+         5. "Simulation": A dynamic chart where the user can 'Activate' TIGO's strategy to see the curve flatten and drop.
+         6. "Key Takeaways": Summary metrics. 
+    -->
+    <!-- Visualization & Content Choices:
+         - Champion Toggle (HTML/JS): Goal is to show contrast in priorities. Justified because the report emphasizes the shift from IT to CFO.
+         - Cost Trend Chart (Chart.js): Goal is to visualize "Uncontrolled Growth" vs "Stabilized Cost". Interaction allows user to "Simulate" the fix.
+         - Solution Cards (HTML Grid): Clean breakdown of the 4 value pillars.
+         - Savings Donut (Chart.js): Simple visual for the 12% savings metric.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
 </head>
 <body class="text-slate-800">
 
@@ -51,12 +67,157 @@
                     Un retail nacional de autopartes con operación distribuida y alta dependencia digital, enfrentando un desafío invisible.
                 </p>
             </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 card-hover transition-all duration-300">
+                    <div class="text-4xl mb-4">🏢</div>
+                    <h3 class="text-lg font-semibold text-slate-900">El Cliente</h3>
+                    <p class="mt-2 text-slate-600">Retail nacional líder en autopartes. Operación crítica distribuida en múltiples puntos.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 card-hover transition-all duration-300">
+                    <div class="text-4xl mb-4">☁️</div>
+                    <h3 class="text-lg font-semibold text-slate-900">Infraestructura</h3>
+                    <p class="mt-2 text-slate-600">Infraestructura madura operando en Azure con un proveedor anterior.</p>
+                </div>
+                <div class="p-6 bg-slate-50 rounded-xl border border-slate-100 card-hover transition-all duration-300">
+                    <div class="text-4xl mb-4">⚠️</div>
+                    <h3 class="text-lg font-semibold text-slate-900">Situación Inicial</h3>
+                    <p class="mt-2 text-slate-600">Sin estrategia de costos. Facturación creciente. Gestión puramente técnica.</p>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- Additional sections trimmed for brevity in this file generation example -->
-    <!-- You can replace this content with the full version you provided if needed -->
+    <!-- The Pivot / Transformation Section -->
+    <section id="transformacion" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center mb-10">
+                <p class="text-base text-blue-600 font-semibold tracking-wide uppercase">El Punto de Quiebre</p>
+                <h3 class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+                    Dos Visiones, Una Realidad
+                </h3>
+                <p class="mt-4 max-w-3xl text-lg text-slate-500 lg:mx-auto">
+                    Inicialmente, la relación técnica era excelente, pero no generaba oportunidades. El descubrimiento real ocurrió al cambiar el interlocutor ("Champion") del área de Tecnología a Finanzas. Utilice el interruptor para ver cómo cambia la perspectiva.
+                </p>
+            </div>
 
+            <!-- Interactive Champion Toggle -->
+            <div class="flex justify-center mb-8">
+                <div class="bg-white p-1 rounded-lg border border-slate-200 inline-flex">
+                    <button id="btn-it" onclick="setPerspective('it')" class="px-6 py-2 rounded-md text-sm font-medium bg-blue-100 text-blue-700 transition-colors duration-200">
+                        Visión IT (Técnica)
+                    </button>
+                    <button id="btn-finance" onclick="setPerspective('finance')" class="px-6 py-2 rounded-md text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-200">
+                        Visión Finanzas (CFO)
+                    </button>
+                </div>
+            </div>
+
+            <div id="perspective-container" class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden transition-all duration-500">
+                <div class="p-8 md:p-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <!-- Dynamic Text Content -->
+                    <div>
+                        <h4 id="pers-title" class="text-2xl font-bold text-slate-900 mb-4">La Ilusión de Estabilidad</h4>
+                        <ul id="pers-list" class="space-y-4">
+                            <!-- Populated by JS -->
+                        </ul>
+                        <div id="pers-insight" class="mt-8 p-4 bg-blue-50 border-l-4 border-blue-500 rounded-r-md">
+                            <p class="text-blue-800 font-medium">"No tenemos dolor técnico. Todo funciona bien."</p>
+                        </div>
+                    </div>
+                    <!-- Visual Representation (Abstract) -->
+                    <div class="flex justify-center items-center h-64 bg-slate-50 rounded-xl border border-slate-100 relative overflow-hidden">
+                        <div id="pers-visual" class="text-center">
+                            <div class="text-6xl mb-2">✅</div>
+                            <div class="text-xl font-bold text-green-600">Uptime 99.9%</div>
+                            <div class="text-sm text-slate-400">Sin incidentes reportados</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution Section -->
+    <section id="solucion" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-12">
+                <h3 class="text-3xl font-extrabold text-slate-900">Propuesta de Valor TIGO</h3>
+                <p class="mt-4 text-lg text-slate-500">
+                    Al identificar el dolor financiero, la propuesta dejó de ser técnica y se centró en la optimización y previsibilidad. Estos son los 4 pilares de la solución implementada.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Pillar 1 -->
+                <div class="group bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full group-hover:bg-blue-100 transition-colors"></div>
+                    <h4 class="text-lg font-bold text-slate-900 relative z-10 mb-2">1. Migración de Gestión</h4>
+                    <p class="text-slate-600 text-sm relative z-10">Traslado de la cuenta Azure hacia TIGO para centralizar el control y la facturación.</p>
+                </div>
+                <!-- Pillar 2 -->
+                <div class="group bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full group-hover:bg-blue-100 transition-colors"></div>
+                    <h4 class="text-lg font-bold text-slate-900 relative z-10 mb-2">2. Reservas Azure</h4>
+                    <p class="text-slate-600 text-sm relative z-10">Compromiso anual en recursos base para reducir drásticamente el costo unitario.</p>
+                </div>
+                <!-- Pillar 3 -->
+                <div class="group bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full group-hover:bg-blue-100 transition-colors"></div>
+                    <h4 class="text-lg font-bold text-slate-900 relative z-10 mb-2">3. Planeación OPEX</h4>
+                    <p class="text-slate-600 text-sm relative z-10">Modelado de consumo para transformar facturas volátiles en gastos predecibles.</p>
+                </div>
+                <!-- Pillar 4 -->
+                <div class="group bg-white p-6 rounded-lg border border-slate-200 hover:border-blue-400 transition-all duration-300 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 -mt-4 -mr-4 w-24 h-24 bg-blue-50 rounded-full group-hover:bg-blue-100 transition-colors"></div>
+                    <h4 class="text-lg font-bold text-slate-900 relative z-10 mb-2">4. Optimización Activa</h4>
+                    <p class="text-slate-600 text-sm relative z-10">Eliminación continua de desperdicios y recursos subutilizados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Simulation Section -->
+    <section id="impacto" class="py-16 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-center">
+                <div class="lg:col-span-1">
+                    <h3 class="text-3xl font-extrabold mb-4">Simulación de Impacto</h3>
+                    <p class="text-slate-300 mb-8">
+                        Vea la diferencia real. La línea roja muestra la tendencia de costos histórica (sin control). Active la solución TIGO para ver la proyección estabilizada.
+                    </p>
+                    
+                    <div class="bg-slate-800 p-6 rounded-lg border border-slate-700 mb-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-slate-400">Ahorro Estimado</span>
+                            <span class="text-2xl font-bold text-emerald-400">~12%</span>
+                        </div>
+                        <div class="w-full bg-slate-700 rounded-full h-2">
+                            <div class="bg-emerald-500 h-2 rounded-full" style="width: 12%"></div>
+                        </div>
+                    </div>
+
+                    <button id="simulate-btn" onclick="toggleSimulation()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg flex items-center justify-center">
+                        <span id="btn-text">Aplicar Optimización TIGO</span>
+                        <span class="ml-2">🚀</span>
+                    </button>
+                    <p class="mt-4 text-xs text-slate-500 italic">
+                        *Las Reservas Azure implican compromiso anual, pero ofrecen la estabilidad que Finanzas necesita.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl p-4 shadow-2xl">
+                        <div class="chart-container">
+                            <canvas id="costChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="bg-white border-t border-slate-200 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
             <p class="text-slate-400 text-sm">© 2024 Reporte Interactivo - Caso de Éxito Azure</p>
@@ -67,10 +228,213 @@
     </footer>
 
     <script>
+        // --- State Management ---
+        let currentPerspective = 'it';
+        let simulationActive = false;
+        let chartInstance = null;
+
+        // --- Data & Content ---
+        const perspectives = {
+            it: {
+                title: "La Ilusión de Estabilidad (IT)",
+                items: [
+                    "Relación técnica fluida y cordial.",
+                    "Plataforma operativa y estable.",
+                    "Sin incidentes críticos reportados.",
+                    "No hay 'dolor' técnico aparente."
+                ],
+                quote: "\"No tenemos dolor técnico. Todo funciona bien.\"",
+                visualIcon: "✅",
+                visualText: "Sistemas OK",
+                visualSub: "Sin necesidad de cambio",
+                colorClass: "bg-blue-50 border-blue-500 text-blue-800",
+                visualColor: "text-green-600"
+            },
+            finance: {
+                title: "La Realidad Financiera (CFO)",
+                items: [
+                    "Facturación Cloud creciente mes a mes.",
+                    "Imposibilidad de prever el gasto (OPEX desconocido).",
+                    "Comparación errónea con CAPEX tradicional.",
+                    "Falta de control sobre el presupuesto."
+                ],
+                quote: "\"¿Por qué la factura sube cada mes? Necesito control.\"",
+                visualIcon: "📈",
+                visualText: "Costos Fuera de Control",
+                visualSub: "Urgencia de Intervención",
+                colorClass: "bg-red-50 border-red-500 text-red-800",
+                visualColor: "text-red-600"
+            }
+        };
+
+        // --- Interaction Logic: Perspective Toggle ---
+        function setPerspective(type) {
+            currentPerspective = type;
+            const data = perspectives[type];
+            
+            // Update Buttons
+            const btnIt = document.getElementById('btn-it');
+            const btnFin = document.getElementById('btn-finance');
+            
+            if (type === 'it') {
+                btnIt.className = "px-6 py-2 rounded-md text-sm font-medium bg-blue-100 text-blue-700 transition-colors duration-200 shadow-sm";
+                btnFin.className = "px-6 py-2 rounded-md text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-200";
+            } else {
+                btnIt.className = "px-6 py-2 rounded-md text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors duration-200";
+                btnFin.className = "px-6 py-2 rounded-md text-sm font-medium bg-red-100 text-red-700 transition-colors duration-200 shadow-sm";
+            }
+
+            // Update Content with visual fade effect logic could go here, but direct update for simplicity
+            document.getElementById('pers-title').innerText = data.title;
+            
+            const listContainer = document.getElementById('pers-list');
+            listContainer.innerHTML = '';
+            data.items.forEach(item => {
+                const li = document.createElement('li');
+                li.className = "flex items-start";
+                li.innerHTML = `<span class="mr-2 mt-1 ${type === 'it' ? 'text-green-500' : 'text-red-500'}">●</span><span class="text-slate-600">${item}</span>`;
+                listContainer.appendChild(li);
+            });
+
+            const quoteBox = document.getElementById('pers-insight');
+            quoteBox.className = `mt-8 p-4 border-l-4 rounded-r-md ${data.colorClass}`;
+            quoteBox.querySelector('p').innerText = data.quote;
+
+            const visualBox = document.getElementById('pers-visual');
+            visualBox.innerHTML = `
+                <div class="text-6xl mb-2 transition-transform duration-500 transform ${type === 'finance' ? 'scale-110' : 'scale-100'}">${data.visualIcon}</div>
+                <div class="text-xl font-bold ${data.visualColor}">${data.visualText}</div>
+                <div class="text-sm text-slate-400">${data.visualSub}</div>
+            `;
+        }
+
+        // --- Chart Logic ---
+        function initChart() {
+            const ctx = document.getElementById('costChart').getContext('2d');
+            
+            const months = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+            
+            // Baseline data: Rising costs
+            const baseData = [10000, 10500, 11200, 11800, 12500, 13100, 13800, 14500, 15300, 16000, 16800, 17500];
+            
+            // Optimized data: Rising then Drop then Stable
+            const optimizedData = [10000, 10500, 11200, 11800, 12500, 13100, 11500, 11500, 11500, 11500, 11500, 11500];
+
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: months,
+                    datasets: [{
+                        label: 'Gasto Mensual (Tendencia Actual)',
+                        data: baseData,
+                        borderColor: '#ef4444', // Red for danger/uncontrolled
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        borderWidth: 3,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#fff',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#334155',
+                                font: { family: 'Inter', size: 12 }
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(15, 23, 42, 0.9)',
+                            titleFont: { family: 'Inter', size: 13 },
+                            bodyFont: { family: 'Inter', size: 12 },
+                            padding: 10,
+                            displayColors: true
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            grid: { color: '#e2e8f0', borderDash: [5, 5] },
+                            ticks: { color: '#64748b', callback: function(value) { return '$' + value; } }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#64748b' }
+                        }
+                    }
+                }
+            });
+
+            // Store optimized data for toggle
+            chartInstance.optimizedData = optimizedData;
+            chartInstance.baseData = baseData;
+        }
+
+        function toggleSimulation() {
+            simulationActive = !simulationActive;
+            const btn = document.getElementById('simulate-btn');
+            const btnText = document.getElementById('btn-text');
+
+            if (simulationActive) {
+                // Change to Optimized View
+                chartInstance.data.datasets[0].data = chartInstance.optimizedData;
+                chartInstance.data.datasets[0].label = 'Gasto Optimizado (TIGO)';
+                chartInstance.data.datasets[0].borderColor = '#10b981'; // Emerald Green
+                chartInstance.data.datasets[0].backgroundColor = 'rgba(16, 185, 129, 0.1)';
+                
+                // Add annotation line (fake annotation via dataset for simplicity without plugin)
+                if(chartInstance.data.datasets.length === 1) {
+                     chartInstance.data.datasets.push({
+                        label: 'Gasto Anterior (Proyección)',
+                        data: chartInstance.baseData,
+                        borderColor: '#94a3b8', // Slate 400
+                        borderDash: [5, 5],
+                        borderWidth: 2,
+                        pointRadius: 0,
+                        fill: false,
+                        tension: 0.3
+                    });
+                }
+                
+                btn.className = "w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg flex items-center justify-center";
+                btnText.innerText = "Restablecer Vista Original";
+            } else {
+                // Revert to Base View
+                chartInstance.data.datasets[0].data = chartInstance.baseData;
+                chartInstance.data.datasets[0].label = 'Gasto Mensual (Tendencia Actual)';
+                chartInstance.data.datasets[0].borderColor = '#ef4444';
+                chartInstance.data.datasets[0].backgroundColor = 'rgba(239, 68, 68, 0.1)';
+                
+                // Remove projection line
+                if(chartInstance.data.datasets.length > 1) {
+                    chartInstance.data.datasets.pop();
+                }
+
+                btn.className = "w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg transition-all shadow-lg flex items-center justify-center";
+                btnText.innerText = "Aplicar Optimización TIGO";
+            }
+            chartInstance.update();
+        }
+
+        // --- Navigation Logic ---
         function scrollToSection(id) {
             document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
         }
-    </script>
 
+        // --- Init ---
+        document.addEventListener('DOMContentLoaded', () => {
+            setPerspective('it');
+            initChart();
+        });
+
+    </script>
 </body>
 </html>
